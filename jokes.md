@@ -2,7 +2,6 @@
 
 One joke per line. Each line starts with `- `.
 
-<!-- DRAFT: Evan approves these, then deletes this line -->
 - Every recipe is just a spec that nobody reviewed.
 - Taste as you go is just test-driven development with a spoon.
 - My mise en place is spotless. My git history is a different story.
