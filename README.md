@@ -22,7 +22,7 @@ Why did the cook refuse to write recipes in Python? Too many indentations to get
 <!-- JOKE:END -->
 
 ## 🍳 Currently cooking
-<one line from Evan>
+Usually homemade pizza, sometimes a sushi night, always too much garlic. Ask me for a recipe in exchange for a code review.
 
 ## 💬 Say hi
 Open an issue, roast my code, or send me a recipe.
