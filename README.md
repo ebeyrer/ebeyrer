@@ -1,0 +1,29 @@
+# Hey, I'm Evan 👋
+
+**Flutter + AI engineer.** I build agents that solve real problems — and I will probably make you laugh in standup.
+
+- 🛠️ I build full-stack apps in Flutter, TypeScript and Supabase/Firebase, and agents that do real work.
+- 🎯 I look for Forward Deployed Engineer roles, or full-stack roles with an AI focus.
+- 🤝 I like to build *with* people. Feedback of any kind is welcome — the harsher, the more useful.
+
+## 🔧 Featured
+
+| Project | What it solves | Stack |
+|---|---|---|
+| [recovery-tracker](https://github.com/ebeyrer/recovery-tracker) | Daily pain, symptom and activity log with PDF reports for doctors | Flutter · BLoC · Firestore |
+
+<!-- SHIPPED:START -->
+
+<!-- SHIPPED:END -->
+
+## 😄 Joke of the day
+<!-- JOKE:START -->
+Why did the cook refuse to write recipes in Python? Too many indentations to get right.
+<!-- JOKE:END -->
+
+## 🍳 Currently cooking
+<one line from Evan>
+
+## 💬 Say hi
+Open an issue, roast my code, or send me a recipe.
+<LinkedIn> · <email>

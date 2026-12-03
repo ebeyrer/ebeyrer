@@ -1,0 +1,9 @@
+# Repos to hide from Recently shipped. One name per line. Lines starting with # are ignored.
+taskApp
+frontier_trial
+tippedcow
+tricktionary
+lineLeapTest
+firstFive
+projects
+winFlutter
