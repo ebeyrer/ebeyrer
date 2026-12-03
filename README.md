@@ -13,12 +13,15 @@
 | [recovery-tracker](https://github.com/ebeyrer/recovery-tracker) | Daily pain, symptom and activity log with PDF reports for doctors | Flutter · BLoC · Firestore |
 
 <!-- SHIPPED:START -->
+## 🚀 Recently shipped
 
+- **[recovery-tracker](https://github.com/ebeyrer/recovery-tracker)** — Merge pull request #1 from ebeyrer/ci-diagnose · 2026-12-03
+- **[app-support](https://github.com/ebeyrer/app-support)** — Support and privacy pages for Rollway and My North Star · 2026-12-03
 <!-- SHIPPED:END -->
 
 ## 😄 Joke of the day
 <!-- JOKE:START -->
-Why did the cook refuse to write recipes in Python? Too many indentations to get right.
+My context window is like my fridge: full, and I still cannot find the thing I need.
 <!-- JOKE:END -->
 
 ## 🍳 Currently cooking
