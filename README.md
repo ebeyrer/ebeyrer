@@ -26,4 +26,4 @@ Why did the cook refuse to write recipes in Python? Too many indentations to get
 
 ## 💬 Say hi
 Open an issue, roast my code, or send me a recipe.
-<LinkedIn> · <email>
+[LinkedIn](https://www.linkedin.com/in/evan-beyrer-493113164) · [Email](mailto:ebeyrer+portfolio@gmail.com) · [Book a call](https://cal.com/evan-beyrer-u8huov/30min)
