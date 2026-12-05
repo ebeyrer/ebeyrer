@@ -21,7 +21,7 @@
 
 ## 😄 Joke of the day
 <!-- JOKE:START -->
-I let an LLM name my variables once. Now I have a function called deliciousHandler.
+The secret ingredient is always a good README.
 <!-- JOKE:END -->
 
 ## 🍳 Currently cooking
