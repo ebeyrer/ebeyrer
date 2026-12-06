@@ -21,7 +21,7 @@
 
 ## 😄 Joke of the day
 <!-- JOKE:START -->
-The secret ingredient is always a good README.
+If it compiles on the first try, check the oven. Something is burning.
 <!-- JOKE:END -->
 
 ## 🍳 Currently cooking
