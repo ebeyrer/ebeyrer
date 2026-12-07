@@ -21,7 +21,7 @@
 
 ## 😄 Joke of the day
 <!-- JOKE:START -->
-If it compiles on the first try, check the oven. Something is burning.
+My retry logic is the same as my pancake strategy: the first one is for the dog.
 <!-- JOKE:END -->
 
 ## 🍳 Currently cooking
