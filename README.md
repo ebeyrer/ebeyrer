@@ -15,13 +15,14 @@
 <!-- SHIPPED:START -->
 ## 🚀 Recently shipped
 
+- **[riftline](https://github.com/ebeyrer/riftline)** — Note automatic Vercel deploys in the README · 2026-12-08
 - **[app-support](https://github.com/ebeyrer/app-support)** — North Star: the search uses Apple Maps · 2026-12-03
 - **[recovery-tracker](https://github.com/ebeyrer/recovery-tracker)** — Merge pull request #1 from ebeyrer/ci-diagnose · 2026-12-03
 <!-- SHIPPED:END -->
 
 ## 😄 Joke of the day
 <!-- JOKE:START -->
-My retry logic is the same as my pancake strategy: the first one is for the dog.
+A good agent is like a good sous chef: it preps everything and asks before it touches the knives.
 <!-- JOKE:END -->
 
 ## 🍳 Currently cooking
