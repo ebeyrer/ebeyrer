@@ -1,58 +1,33 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { updateReadme } from './update-readme.mjs';
+import { readFileSync } from 'node:fs';
+import { SHIPPED_HEADING, updateReadme } from './update-readme.mjs';
 
-const README = [
-  '# Hi',
-  '<!-- SHIPPED:START -->',
-  '## 🚀 Recently shipped',
-  '',
-  'old shipped',
-  '<!-- SHIPPED:END -->',
-  '<!-- JOKE:START -->',
-  'old joke',
-  '<!-- JOKE:END -->',
-].join('\n');
-const JOKES = '# Jokes\n\n- Why did the test pass? Magic.\n';
-const DATE = new Date('2026-12-03T12:00:00Z');
+const README = ['# Hi', '<!-- SHIPPED:START -->', '## Recent commits', '', 'old shipped', '<!-- SHIPPED:END -->'].join('\n');
 const SHIPPED = [{ repo: 'demo', message: 'feat: demo', date: '2026-12-01' }];
 
 test('keeps SHIPPED when shipped is null', () => {
-  const out = updateReadme({ readme: README, jokesMd: JOKES, shipped: null, date: DATE, user: 'ebeyrer' });
-  assert.ok(out.includes('old shipped'));
-  assert.ok(out.includes('Recently shipped'));
-  assert.ok(out.includes('Magic.'));
+  assert.equal(updateReadme({ readme: README, shipped: null, user: 'ebeyrer' }), README);
 });
 
 test('empties SHIPPED when shipped is an empty array', () => {
-  const out = updateReadme({ readme: README, jokesMd: JOKES, shipped: [], date: DATE, user: 'ebeyrer' });
+  const out = updateReadme({ readme: README, shipped: [], user: 'ebeyrer' });
   assert.ok(!out.includes('old shipped'));
-  assert.ok(!out.includes('Recently shipped'));
   assert.ok(out.includes('<!-- SHIPPED:START -->\n\n<!-- SHIPPED:END -->'));
 });
 
-test('includes the heading when shipped has items', () => {
-  const out = updateReadme({ readme: README, jokesMd: JOKES, shipped: SHIPPED, date: DATE, user: 'ebeyrer' });
-  assert.ok(out.includes('<!-- SHIPPED:START -->\n## 🚀 Recently shipped\n\n- **[demo]'));
-});
-
-test('keeps JOKE when jokes.md has no jokes', () => {
-  const out = updateReadme({ readme: README, jokesMd: '# Jokes\n', shipped: SHIPPED, date: DATE, user: 'ebeyrer' });
-  assert.ok(out.includes('old joke'));
-  assert.ok(out.includes('https://github.com/ebeyrer/demo'));
-});
-
-test('fills both sections', () => {
-  const out = updateReadme({ readme: README, jokesMd: JOKES, shipped: SHIPPED, date: DATE, user: 'ebeyrer' });
-  assert.ok(out.includes('Why did the test pass? Magic.'));
-  assert.ok(out.includes('[demo](https://github.com/ebeyrer/demo)'));
+test('fills SHIPPED with the heading and the items', () => {
+  const out = updateReadme({ readme: README, shipped: SHIPPED, user: 'ebeyrer' });
+  assert.ok(out.includes(`<!-- SHIPPED:START -->\n${SHIPPED_HEADING}\n\n- **[demo](https://github.com/ebeyrer/demo)**`));
   assert.ok(!out.includes('old shipped'));
-  assert.ok(!out.includes('old joke'));
 });
 
 test('throws when README has no markers', () => {
-  assert.throws(
-    () => updateReadme({ readme: '# Hi', jokesMd: JOKES, shipped: SHIPPED, date: DATE, user: 'ebeyrer' }),
-    /Marker missing/,
-  );
+  assert.throws(() => updateReadme({ readme: '# Hi', shipped: SHIPPED, user: 'ebeyrer' }), /Marker missing/);
+});
+
+test('the real README has the SHIPPED markers and no emoji', () => {
+  const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
+  assert.doesNotThrow(() => updateReadme({ readme, shipped: [], user: 'ebeyrer' }));
+  assert.doesNotMatch(readme, /\p{Extended_Pictographic}/u);
 });

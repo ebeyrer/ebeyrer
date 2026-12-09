@@ -8,6 +8,12 @@ export function cleanMessage(message) {
   return cut.replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 }
 
+// A merge commit or a chore commit says nothing about the work. The list shows the newest real commit.
+export function isMerge(message) {
+  const text = String(message);
+  return /^Merge (pull request|branch|remote-tracking branch)\b/.test(text) || /^chore(\(.+\))?!?:/.test(text);
+}
+
 export function parseExclude(text) {
   return text
     .split('\n')
@@ -40,13 +46,16 @@ export async function fetchShipped({ user, token, fetchFn = fetch, limit = 5, ex
     if (repo.fork || repo.archived || name === user.toLowerCase() || hidden.has(name)) continue;
     try {
       const res = await fetchFn(
-        `${API}/repos/${user}/${repo.name}/commits?per_page=1`,
+        `${API}/repos/${user}/${repo.name}/commits?per_page=10`,
         options,
       );
       if (!res.ok) continue;
       const commits = await res.json();
-      if (!Array.isArray(commits) || commits.length === 0) continue;
-      const { message, author } = commits[0].commit;
+      if (!Array.isArray(commits)) continue;
+      // A merge commit says nothing about the work ("Merge pull request #1 from …"). Use the newest real commit.
+      const latest = commits.find((c) => !isMerge(c.commit.message));
+      if (!latest) continue;
+      const { message, author } = latest.commit;
       if (now.getTime() - new Date(author.date).getTime() > maxAgeDays * DAY_MS) continue;
       items.push({
         repo: repo.name,
@@ -62,6 +71,6 @@ export async function fetchShipped({ user, token, fetchFn = fetch, limit = 5, ex
 
 export function formatShipped(items, user) {
   return items
-    .map((i) => `- **[${i.repo}](https://github.com/${user}/${i.repo})** — ${i.message} · ${i.date}`)
+    .map((i) => `- **[${i.repo}](https://github.com/${user}/${i.repo})**: ${i.message} (${i.date})`)
     .join('\n');
 }

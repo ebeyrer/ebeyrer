@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { fetchShipped, formatShipped, cleanMessage, parseExclude } from './shipped.mjs';
+import { fetchShipped, formatShipped, cleanMessage, isMerge, parseExclude } from './shipped.mjs';
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status });
 const repo = (name, extra = {}) => ({ name, fork: false, archived: false, ...extra });
@@ -143,7 +143,7 @@ test('formatShipped formats one line per item', () => {
     [{ repo: 'demo', message: 'feat: tabs', date: '2026-12-01' }],
     'ebeyrer',
   );
-  assert.equal(out, '- **[demo](https://github.com/ebeyrer/demo)** — feat: tabs · 2026-12-01');
+  assert.equal(out, '- **[demo](https://github.com/ebeyrer/demo)**: feat: tabs (2026-12-01)');
 });
 
 test('parseExclude ignores comments and blanks', () => {
@@ -160,4 +160,28 @@ test('skips the profile repo case-insensitively', async () => {
   const { fetchFn } = makeFetch({ repos: [repo('EBeyrer'), repo('demo')] });
   const items = await fetchShipped({ user: 'ebeyrer', now: NOW, fetchFn });
   assert.deepEqual(items.map((i) => i.repo), ['demo']);
+});
+
+test('isMerge finds the merge commits that GitHub and git write', () => {
+  assert.ok(isMerge('Merge pull request #1 from ebeyrer/ci-diagnose'));
+  assert.ok(isMerge("Merge branch 'main' into feat"));
+  assert.ok(!isMerge('Merge the two lists in the planner'));
+  assert.ok(!isMerge('feat: add tabs'));
+  assert.ok(isMerge('chore: stop tracking the debug log'));
+  assert.ok(isMerge('chore(deps): bump vite'));
+});
+
+test('uses the newest commit that is not a merge commit', async () => {
+  const { fetchFn } = makeFetch({
+    repos: [repo('demo'), repo('merges')],
+    commits: {
+      demo: json([
+        { commit: { message: 'Merge pull request #2 from ebeyrer/x', author: { date: '2026-12-02T10:00:00Z' } } },
+        { commit: { message: 'feat: real work', author: { date: '2026-12-01T10:00:00Z' } } },
+      ]),
+      merges: json([{ commit: { message: 'Merge branch main', author: { date: '2026-12-02T10:00:00Z' } } }]),
+    },
+  });
+  const items = await fetchShipped({ user: 'ebeyrer', now: NOW, fetchFn });
+  assert.deepEqual(items, [{ repo: 'demo', message: 'feat: real work', date: '2026-12-01' }]);
 });
