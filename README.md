@@ -18,8 +18,8 @@ My work projects and more side projects are on [evanbeyrer.dev](https://evanbeyr
 <!-- SHIPPED:START -->
 ## Recent commits
 
+- **[app-support](https://github.com/ebeyrer/app-support)**: North Star privacy: OpenStreetMap fallback, rides and music (2026-12-15)
 - **[riftline](https://github.com/ebeyrer/riftline)**: Note automatic Vercel deploys in the README (2026-12-08)
-- **[app-support](https://github.com/ebeyrer/app-support)**: North Star: the search uses Apple Maps (2026-12-03)
 - **[recovery-tracker](https://github.com/ebeyrer/recovery-tracker)**: docs: write a real README with CI badge; ci: update actions to Node 24 v… (2026-12-03)
 <!-- SHIPPED:END -->
 
