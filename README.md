@@ -18,9 +18,9 @@ My work projects and more side projects are on [evanbeyrer.dev](https://evanbeyr
 <!-- SHIPPED:START -->
 ## Recent commits
 
-- **[riftline](https://github.com/ebeyrer/riftline)**: Watercolor look: painted washes, paper grain and hand-drawn lines (2026-12-15)
-- **[recovery-tracker](https://github.com/ebeyrer/recovery-tracker)**: fix(theme): give nav bar and tab bar labels their M3 font sizes (2026-12-15)
-- **[app-support](https://github.com/ebeyrer/app-support)**: Add My North Star terms of use page (#1) (2026-12-15)
+- **[recovery-tracker](https://github.com/ebeyrer/recovery-tracker)**: README: describe owner-only deletion for Delete all my data (2026-12-16)
+- **[riftline](https://github.com/ebeyrer/riftline)**: Add security headers and asset caching in vercel.json (2026-12-16)
+- **[app-support](https://github.com/ebeyrer/app-support)**: North Star legal pages: add Empower as a ride app (2026-12-16)
 <!-- SHIPPED:END -->
 
 ## Contact
