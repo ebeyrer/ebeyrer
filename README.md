@@ -18,9 +18,9 @@ My work projects and more side projects are on [evanbeyrer.dev](https://evanbeyr
 <!-- SHIPPED:START -->
 ## Recent commits
 
-- **[app-support](https://github.com/ebeyrer/app-support)**: North Star privacy: OpenStreetMap fallback, rides and music (2026-12-15)
-- **[riftline](https://github.com/ebeyrer/riftline)**: Note automatic Vercel deploys in the README (2026-12-08)
-- **[recovery-tracker](https://github.com/ebeyrer/recovery-tracker)**: docs: write a real README with CI badge; ci: update actions to Node 24 v… (2026-12-03)
+- **[riftline](https://github.com/ebeyrer/riftline)**: Watercolor look: painted washes, paper grain and hand-drawn lines (2026-12-15)
+- **[recovery-tracker](https://github.com/ebeyrer/recovery-tracker)**: fix(theme): give nav bar and tab bar labels their M3 font sizes (2026-12-15)
+- **[app-support](https://github.com/ebeyrer/app-support)**: Add My North Star terms of use page (#1) (2026-12-15)
 <!-- SHIPPED:END -->
 
 ## Contact
