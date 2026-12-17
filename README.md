@@ -19,8 +19,8 @@ My work projects and more side projects are on [evanbeyrer.dev](https://evanbeyr
 ## Recent commits
 
 - **[recovery-tracker](https://github.com/ebeyrer/recovery-tracker)**: README: describe owner-only deletion for Delete all my data (2026-12-16)
-- **[riftline](https://github.com/ebeyrer/riftline)**: Add security headers and asset caching in vercel.json (2026-12-16)
-- **[app-support](https://github.com/ebeyrer/app-support)**: North Star legal pages: add Empower as a ride app (2026-12-16)
+- **[app-support](https://github.com/ebeyrer/app-support)**: North Star privacy: local notifications and clipboard copy (2026-12-17)
+- **[riftline](https://github.com/ebeyrer/riftline)**: Let the portfolio embed Riftline (2026-12-17)
 <!-- SHIPPED:END -->
 
 ## Contact
